@@ -13,9 +13,11 @@ CREATE TABLE public.admin (
     no_hp VARCHAR(30) UNIQUE NOT NULL
 );
 
--- Tambahkan Data Admin
+-- Tambahkan Data Admin (Teknisi Sistem & Super Admin)
 INSERT INTO public.admin (nama, no_hp) VALUES
-('Yoga Candra (Admin Utama)', '6282258756166'),
-('Admin 2', '6289698926555'),
-('Admin 3', '6287860293794'),
-('Admin 4', '6285196293827');
+('Yoga Candra Putra (Admin Utama & Teknisi)', '6282258756166'),
+('BIBIKA FIRMANSYAH', '62895633142418'),
+('SAIFUR ROFI''I', '6285713814925'),
+('DIKA AHMAD SAPUTRA', '6281234205845'),
+('Mutia Alma Sovia', '6285196293827'),
+('Muhammad Ibnu Reza', '6289698926555');
