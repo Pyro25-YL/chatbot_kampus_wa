@@ -1,25 +1,16 @@
-<<<<<<< HEAD
 # 📖 MANUAL BOOK & PANDUAN PENGGUNAAN BOT ACADEMIC ASSISTANT "SHION"
-=======
-# 📖 MANUAL BOOK & PANDUAN PENGGUNAAN BOT ACADEMIC ASSISTANT
->>>>>>> origin/final_asli_coy
 **Program Studi S1 Kecerdasan Artifisial - Universitas Negeri Surabaya**
 
 ---
 
 ## 📌 Daftar Isi
-<<<<<<< HEAD
 1. [Tentang Sistem & Profil Shion](#1-tentang-sistem--profil-shion)
-=======
-1. [Tentang Sistem](#1-tentang-sistem)
->>>>>>> origin/final_asli_coy
 2. [Hierarki Hak Akses & Peran Pengguna (User Roles)](#2-hierarki-hak-akses--peran-pengguna)
 3. [Panduan Inisialisasi & Setup Grup Kelas](#3-panduan-inisialisasi--setup-grup-kelas)
 4. [Fitur Jadwal Kuliah & Jadwal Pengganti](#4-fitur-jadwal-kuliah--jadwal-pengganti)
 5. [Fitur Manajemen Tugas & Deadline](#5-fitur-manajemen-tugas--deadline)
 6. [Fitur Presensi RFID IoT & Rekapitulasi Excel](#6-fitur-presensi-rfid-iot--rekapitulasi-excel)
 7. [Fitur Penanggung Jawab (PJ) Mata Kuliah](#7-fitur-penanggung-jawab-pj-mata-kuliah)
-<<<<<<< HEAD
 8. [Fitur Informasi Dosen & Notifikasi Interaktif Mengajar](#8-fitur-informasi-dosen--notifikasi-interaktif-mengajar)
 9. [Fitur Monitoring Presensi untuk Orang Tua (Ortu)](#9-fitur-monitoring-presensi-untuk-orang-tua-ortu)
 10. [Sistem AI NLP Ollama Qwen & Navigasi Menu Interaktif](#10-sistem-ai-nlp-ollama-qwen--navigasi-menu-interaktif)
@@ -34,41 +25,16 @@
 - **Database PostgreSQL** (`absensi_KA`): Database terpusat untuk jadwal perkuliahan, tugas, presensi RFID, dosen, PJ, mahasiswa, dan orang tua.
 - **Perangkat Pemindai Tap RFID IoT**: Pencatatan kehadiran perkuliahan mahasiswa secara realtime di ruang kelas.
 - **Kecerdasan Buatan Lokal (Ollama `qwen2.5:7b`)**: Menggunakan model *large language model* (LLM) lokal on-premise tanpa API eksternal/Gemini. Shion memiliki persona komunikatif yang ramah, santai, ringkas, dan solutif dalam melayani kebutuhan akademik.
-=======
-8. [Fitur Informasi Dosen & Notifikasi Mengajar](#8-fitur-informasi-dosen--notifikasi-mengajar)
-9. [Fitur Monitoring untuk Orang Tua (Ortu)](#9-fitur-monitoring-untuk-orang-tua-ortu)
-10. [Sistem AI NLP & Navigasi Menu Interaktif](#10-sistem-ai-nlp--navigasi-menu-interaktif)
-11. [Tabel Ringkasan Perintah (Cheat Sheet)](#11-tabel-ringkasan-perintah-cheat-sheet)
-
----
-
-## 1. Tentang Sistem
-
-**Bot Academic Assistant S1 Kecerdasan Artifisial** adalah asisten cerdas WhatsApp yang terintegrasi langsung dengan database PostgreSQL (`absensi_KA`), perangkat pemindai Tap RFID IoT, serta kecerdasan buatan (NLP & Google Gemini AI).
-
-Sistem ini bertindak sebagai asisten operasional akademik otomatis di dalam grup kelas, mencakup:
-- Pengingat perkuliahan & tugas otomatis bertingkat.
-- Rekapitulasi presensi perkuliahan dari Tap RFID dan ekspor berkas Excel (.xlsx) otomatis.
-- Manajemen penanggung jawab mata kuliah (PJ), jadwal kelas pengganti, dan administrasi akademik mandiri.
->>>>>>> origin/final_asli_coy
 
 ---
 
 ## 2. Hierarki Hak Akses & Peran Pengguna
 
-<<<<<<< HEAD
 Sistem membaca identitas dan hak akses secara otomatis berdasarkan nomor WhatsApp pengirim yang dicocokkan dengan database PostgreSQL:
 
 ```
 ┌────────────────────────────────────────────────────────┐
 │             SUPER ADMIN / TEKNISI SISTEM               │ (Tabel: admin)
-=======
-Sistem membedakan akses dan perintah berdasarkan nomor WhatsApp pengirim:
-
-```
-┌────────────────────────────────────────────────────────┐
-│                      SUPER ADMIN                       │ (Tabel: admin)
->>>>>>> origin/final_asli_coy
 ├────────────────────────────────────────────────────────┤
 │                     ADMIN ANGKATAN                     │ (Tabel: admin_angkatan)
 ├────────────────────────────────────────────────────────┤
@@ -82,7 +48,6 @@ Sistem membedakan akses dan perintah berdasarkan nomor WhatsApp pengirim:
 └────────────────────────────────────────────────────────┘
 ```
 
-<<<<<<< HEAD
 1. **Super Admin / Teknisi Sistem** (Tabel `admin`):
    - Bertindak sebagai pengelola teknis server, database, pemeliharaan bot, dan helpdesk utama sistem.
    - Memiliki izin penuh CUD (*Create, Update, Delete*) data perkuliahan di manapun (grup maupun chat pribadi/DM).
@@ -115,40 +80,15 @@ Sistem membedakan akses dan perintah berdasarkan nomor WhatsApp pengirim:
 
 > 🔒 **Fitur Proteksi Keamanan Grup (Auto-Leave):**
 > Shion dilengkapi fitur audit otomatis (`auditAllGroups`). Bot hanya diizinkan berada di grup yang memiliki minimal **1 Super Admin / Admin Angkatan** terdaftar. Jika bot dimasukkan ke grup luar tanpa admin resmi, bot akan memberikan pesan peringatan dan keluar secara otomatis.
-=======
-1. **Super Admin**:
-   - Memiliki kontrol penuh atas seluruh grup, data dosen, admin angkatan, dan database.
-2. **Admin Angkatan**:
-   - Mengelola grup kelas dalam angkatannya (kuota default maksimal 3 grup aktif per angkatan).
-   - Berhak menjalankan `set kelas` dan `unset kelas` khusus angkatannya.
-3. **Dosen**:
-   - Menerima reminder otomatis jadwal mengajar ke chat pribadi.
-   - Dapat meminta rekap kehadiran di grup/DM dan bot otomatis mengirimkan file **Excel (.xlsx)** resmi rekapitulasi seluruh pertemuan.
-4. **Penanggung Jawab (PJ) Mata Kuliah**:
-   - Mahasiswa yang ditunjuk mengelola jadwal, jadwal sementara, dan tugas untuk mata kuliah terkait.
-5. **Mahasiswa**:
-   - Melihat jadwal, tugas, rekap absensi, dan data dosen pengampu.
-6. **Orang Tua (Ortu)**:
-   - Dapat mengirim pesan pribadi ke bot untuk memantau rekap absensi dan kehadiran kuliah anaknya secara transparan.
->>>>>>> origin/final_asli_coy
 
 ---
 
 ## 3. Panduan Inisialisasi & Setup Grup Kelas
 
 ### A. Menghubungkan Grup WhatsApp ke Kelas (`set kelas`)
-<<<<<<< HEAD
 Saat bot baru dimasukkan ke dalam grup kelas:
 1. Pastikan minimal ada 1 akun **Super Admin**, **Dosen**, atau **Admin Angkatan** di dalam grup.
 2. Di dalam grup, ketik perintah:
-=======
-Saat bot baru saja dimasukkan ke dalam grup kelas, bot belum mengetahui jadwal kelas mana yang harus ditampilkan.
-
-**Langkah aktivasi:**
-1. Masukkan akun Bot ke dalam grup WhatsApp kelas yang dituju.
-2. Pastikan pengirim adalah **Super Admin**, **Dosen**, atau **Admin Angkatan**.
-3. Di dalam grup, ketik perintah:
->>>>>>> origin/final_asli_coy
    ```
    set kelas <nama_kelas>
    ```
@@ -157,20 +97,13 @@ Saat bot baru saja dimasukkan ke dalam grup kelas, bot belum mengetahui jadwal k
    - `set kelas 2026B`
    - `set kelas 2026C`
    - `set kelas 2025A`
-<<<<<<< HEAD
 3. Shion akan memvalidasi kuota dan nama angkatan (untuk Admin Angkatan), lalu menghubungkan grup ke kelas tersebut. Seluruh jadwal, data mahasiswa, dan PJ langsung aktif di grup. Jika nama kelas belum terdaftar, bot akan otomatis mendaftarkannya ke database.
 
 ### B. Melepas Hubungan Grup (`unset kelas`)
-=======
-4. Bot akan mengonfirmasi bahwa grup berhasil dihubungkan ke kelas tersebut. Semua jadwal, data mahasiswa, dan PJ langsung aktif di grup.
-
-### B. Melepas / Mengganti Kelas Grup (`unset kelas`)
->>>>>>> origin/final_asli_coy
 Jika memasuki semester baru atau ingin memindahkan bot ke grup lain:
 ```
 unset kelas
 ```
-<<<<<<< HEAD
 _atau:_
 ```
 reset kelas
@@ -180,20 +113,12 @@ _atau:_
 lepas kelas
 ```
 > *Catatan: Perintah ini memutus relasi grup dan mengembalikan slot kuota grup pada Admin Angkatan terkait.*
-=======
-_atau_
-```
-reset kelas
-```
-_Catatan: Perintah ini mengembalikan kuota slot grup pada Admin Angkatan terkait._
->>>>>>> origin/final_asli_coy
 
 ---
 
 ## 4. Fitur Jadwal Kuliah & Jadwal Pengganti
 
 ### A. Melihat Jadwal Kuliah
-<<<<<<< HEAD
 Perintah dapat diketik langsung atau menggunakan bahasa santai harian:
 
 | Perintah | Fungsi | Contoh |
@@ -221,40 +146,11 @@ Digunakan saat dosen berhalangan hadir atau ada perubahan jam kuliah yang berlak
 | `tambah jadwal sementara ...` | Menambahkan jadwal kelas pengganti | Admin / PJ / Dosen |
 | `edit jadwal sementara ...` | Mengubah jadwal pengganti yang sudah dibuat | Admin / PJ / Dosen |
 | `hapus jadwal sementara ...` | Membatalkan / menghapus jadwal pengganti | Admin / PJ / Dosen |
-=======
-Bot memahami perintah teks langsung maupun bahasa percakapan sehari-hari:
-
-| Perintah | Deskripsi | Contoh |
-| :--- | :--- | :--- |
-| `!jadwal` atau `jadwal` | Menampilkan jadwal kuliah sepekan penuh untuk kelas ini | `!jadwal` |
-| `!jadwal [kelas]` | Menampilkan jadwal kelas spesifik | `!jadwal 2026A` |
-| `!jadwalb` | Menampilkan jadwal kuliah esok hari | `!jadwalb` |
-| `!ringkas [hari/pekan]` | Ringkasan jadwal format teks padat | `!ringkas pekan` |
-| `!cari jadwal [kata]` | Mencari matkul, hari, atau jam spesifik | `!cari jadwal basis data` |
-| `!listmatkul` | Daftar seluruh mata kuliah di kelas ini | `!listmatkul` |
-
-> 💬 **Dukungan Bahasa Alami (AI):**
-> Anda juga bisa bertanya langsung secara santai:
-> - _"Besok ada kelas apa aja?"_
-> - _"Jadwal kuliah hari rabu apa woi?"_
-> - _"Spill jadwal hari ini dong"_
-
-### B. Modul Jadwal Sementara (Kelas Pengganti / Make-Up Class)
-Digunakan jika dosen mengganti jadwal atau mengadakan kelas pengganti:
-
-| Perintah | Deskripsi | Hak Akses |
-| :--- | :--- | :--- |
-| `!jadwalsementara` | Melihat daftar jadwal pengganti aktif minggu ini | Semua Anggota |
-| `tambah jadwal sementara` | Menambahkan jadwal kuliah pengganti | Admin / PJ / Dosen |
-| `edit jadwal sementara` | Mengubah detail kelas pengganti | Admin / PJ / Dosen |
-| `hapus jadwal sementara` | Membatalkan jadwal pengganti | Admin / PJ / Dosen |
->>>>>>> origin/final_asli_coy
 
 ---
 
 ## 5. Fitur Manajemen Tugas & Deadline
 
-<<<<<<< HEAD
 Shion memiliki modul pemantau tugas otomatis yang berjalan setiap menit via Background Cron.
 
 ### A. Jenjang Pengingat Tugas Otomatis
@@ -287,45 +183,15 @@ Sistem mengirimkan notifikasi pengingat ke grup kelas pada jenjang waktu:
 - **Menandai Selesai:** `selesai tugas [Nomor]` atau `done tugas [Nomor]` atau `!selesai`
 - **Mengedit Tugas:** `edit tugas [Nomor]`
 - **Menghapus Tugas:** `hapus tugas [Nomor]` atau `!hapus` (menghapus tugas aktif paling atas)
-=======
-Bot dilengkapi sistem pengingat (reminder) otomatis berjenjang yang aktif memantau tugas: **H-3, H-2, H-1, 6 Jam, 3 Jam, 2 Jam, 1 Jam, dan 30 Menit** sebelum tenggat waktu.
-
-### A. Melihat Daftar Tugas
-- `!tugaslist` : Menampilkan seluruh tugas yang masih aktif.
-- `!tugasminggu` : Tugas yang memiliki deadline dalam minggu ini.
-- `!tugasbesok` : Tugas kritis yang harus dikumpulkan besok.
-- `!tugaslewat` : Tugas yang sudah melewati tenggat waktu.
-- `!arsiplist` : Riwayat tugas yang telah selesai/diarsipkan.
-
-### B. Menambah Tugas Baru
-Format perintah (Bisa menggunakan bahasa alami atau format baku):
-```
-Tambah tugas [Nama Matkul], Judul: [Nama Tugas], Deadline: [Hari/Tanggal Jam]
-```
-**Contoh:**
-> `Tambah tugas Pemrograman Berorientasi Objek, Judul: Praktikum Modul 3, Deadline: Jumat 23:59`
-
-### C. Mengelola Tugas (PJ & Admin)
-- Menandai Selesai: `selesai tugas [Nomor]` atau `done tugas [Nomor]`
-- Mengedit Tugas: `edit tugas [Nomor]`
-- Menghapus Tugas: `hapus tugas [Nomor]`
->>>>>>> origin/final_asli_coy
 
 ---
 
 ## 6. Fitur Presensi RFID IoT & Rekapitulasi Excel
 
-<<<<<<< HEAD
 Ruang kelas terintegrasi dengan perangkat pemindai RFID IoT yang langsung mencatat log tap mahasiswa ke database PostgreSQL (`log_absensi`).
 
 ### A. Cek Rekap Kehadiran di Grup Kelas
 Ketik di dalam grup:
-=======
-Setiap ruang kuliah terhubung dengan pemindai kartu RFID IoT yang langsung mencatat log kehadiran mahasiswa ke database.
-
-### A. Cek Rekap Kehadiran di Grup
-Ketik perintah berikut di grup:
->>>>>>> origin/final_asli_coy
 ```
 !absensi
 ```
@@ -333,7 +199,6 @@ _atau:_
 ```
 !absensi [Nama Matkul]
 ```
-<<<<<<< HEAD
 Bot Shion akan menampilkan:
 1. Status sesi perkuliahan aktif (Mata kuliah, Dosen, Jam, Ruangan).
 2. Daftar mahasiswa **Hadir Tepat Waktu** (beserta jam tap).
@@ -347,26 +212,11 @@ Jika Dosen Pengampu mengirim pesan pribadi (DM) ke Shion menanyakan absensi (mis
 2. Bot merangkum laporan kehadiran sesi terkini di chat.
 3. **Bot langsung men-generate dokumen Microsoft Excel (.xlsx)** resmi rekapitulasi presensi lengkap seluruh pertemuan semester dan mengirimkannya langsung ke obrolan WhatsApp dosen!
    - Berkas mencakup: Nama, NIM, seluruh kolom tanggal pertemuan semester, status kehadiran per sesi, dan persentase kehadiran total.
-=======
-**Contoh:** `!absensi Aljabar Matriks`
-
-Bot akan menampilkan:
-1. Daftar mahasiswa yang **Hadir** (beserta jam tap kartu).
-2. Daftar mahasiswa yang **Belum Hadir / Alpa**.
-3. Persentase kehadiran kelas pada sesi tersebut.
-
-### B. Fitur Otomatis untuk Dosen (Download File Excel)
-Jika **Dosen Pengampu** menanyakan absensi matkulnya (misal: `"rekap absensi kelas ini"`):
-1. Bot memverifikasi nomor dosen pengampu.
-2. Bot merangkum status kehadiran sesi hari ini di chat.
-3. **Bot secara otomatis men-generate dan mengirimkan dokumen `.xlsx` (Microsoft Excel)** rekapitulasi kehadiran lengkap seluruh pertemuan langsung ke obrolan WhatsApp!
->>>>>>> origin/final_asli_coy
 
 ---
 
 ## 7. Fitur Penanggung Jawab (PJ) Mata Kuliah
 
-<<<<<<< HEAD
 Memudahkan mahasiswa dan dosen menghubungi perwakilan mahasiswa di setiap mata kuliah.
 
 ### A. Melihat Daftar PJ
@@ -376,31 +226,16 @@ Memudahkan mahasiswa dan dosen menghubungi perwakilan mahasiswa di setiap mata k
 - `!pjkelas` : Pembagian data PJ di kelas saat ini.
 
 ### B. Kelola PJ (Admin & PJ)
-=======
-Setiap mata kuliah memiliki PJ dari kalangan mahasiswa untuk memudahkan koordinasi dengan dosen.
-
-### A. Melihat Daftar PJ
-- `list pj` atau `!pjall` : Menampilkan seluruh daftar PJ di kelas beserta kontak WhatsApp dan jadwal kuliah terkait.
-- `!pj [kelas] [nama]` : Mencari kontak dan mata kuliah yang dipegang PJ tertentu.
-- `!pjsaya` : Menampilkan daftar mata kuliah yang dipegang oleh nomor pengirim.
-
-### B. Menambah / Mengubah PJ (Admin)
->>>>>>> origin/final_asli_coy
 - **Tambah PJ:**
   ```
   Tambah PJ [Nama Mahasiswa] Matkul [Nama Matkul] WA [Nomor HP]
   ```
-<<<<<<< HEAD
   _Contoh:_ `Tambah PJ Gustav Matkul Deep Learning WA 081234567890`
-=======
-  _Contoh:_ `Tambah PJ Azka Rizrayanda Firdaus Matkul Aljabar Matriks WA 081391958852`
->>>>>>> origin/final_asli_coy
 - **Edit PJ:** `Edit PJ [Nomor Urut], Nama [Nama Baru], WA [Nomor Baru]`
 - **Hapus PJ:** `Hapus PJ [Nomor Urut]`
 
 ---
 
-<<<<<<< HEAD
 ## 8. Fitur Informasi Dosen & Notifikasi Interaktif Mengajar
 
 ### A. Melihat Informasi Dosen
@@ -435,29 +270,6 @@ Orang tua/wali yang nomor WhatsApp-nya didaftarkan pada tabel `ortu` dapat meman
 **Cara Penggunaan:**
 1. Orang tua mengirim chat pribadi (DM) ke nomor WhatsApp Shion.
 2. Ketik perintah:
-=======
-## 8. Fitur Informasi Dosen & Notifikasi Mengajar
-
-### A. Melihat Kontak & Jadwal Dosen
-- `!dosenall` : Database seluruh dosen pengampu dan jadwal mengajarnya.
-- `!dosenbesok [Nama Dosen]` : Cek apakah dosen tertentu memiliki jadwal mengajar besok (Contoh: `!dosenbesok bu elly`).
-- `!dosenkelas` : Menampilkan daftar dosen pengampu di kelas saat ini.
-
-### B. Reminder Mengajar Otomatis
-Sistem cron bot secara otomatis mengirimkan pesan pengingat langsung ke nomor WhatsApp pribadi dosen:
-- **Reminder H-1 (Malam Hari):** Menginformasikan jadwal kuliah esok hari, nama kelas, jam, dan ruangan.
-- **Reminder Hari H (Pagi / Sebelum Kuliah):** Mengingatkan persiapan kelas dan presensi RFID mahasiswa.
-
----
-
-## 9. Fitur Monitoring untuk Orang Tua (Ortu)
-
-Orang tua mahasiswa yang nomor WhatsApp-nya didaftarkan di tabel `ortu` dapat memantau kedisiplinan dan absensi anaknya.
-
-**Cara Penggunaan:**
-1. Orang tua mengirim chat pribadi (DM) ke nomor WhatsApp Bot.
-2. Ketik:
->>>>>>> origin/final_asli_coy
    ```
    absensi anak saya
    ```
@@ -465,7 +277,6 @@ Orang tua mahasiswa yang nomor WhatsApp-nya didaftarkan di tabel `ortu` dapat me
    ```
    cek kehadiran
    ```
-<<<<<<< HEAD
 3. Bot otomatis mencocokkan nomor orang tua dengan data mahasiswa terkait di database, lalu memberikan laporan:
    - Nama Orang Tua/Wali & Nama Mahasiswa.
    - NIM & Kelas Mahasiswa.
@@ -478,19 +289,6 @@ Orang tua mahasiswa yang nomor WhatsApp-nya didaftarkan di tabel `ortu` dapat me
 
 ### A. Menu Interaktif (`!menu`)
 Ketik `!menu` atau `menu` untuk membuka dasbor navigasi interaktif:
-=======
-3. Bot otomatis mengenali data mahasiswa terkait berdasarkan nomor orang tua yang terdaftar, lalu membalas rincian:
-   - Nama & NIM Mahasiswa.
-   - Total sesi kuliah yang dihadiri (Tap RFID).
-   - Riwayat kehadiran terbaru per mata kuliah.
-
----
-
-## 10. Sistem AI NLP & Navigasi Menu Interaktif
-
-### A. Menu Interaktif (`!menu`)
-Ketik `!menu` atau `menu` di grup untuk membuka navigasi interaktif berbasis teks:
->>>>>>> origin/final_asli_coy
 
 ```
 🧭 KATEGORI MENU UTAMA BOT
@@ -500,17 +298,12 @@ Ketik `!menu` atau `menu` di grup untuk membuka navigasi interaktif berbasis tek
 📊 absensi         ➜ Rekapitulasi Absensi RFID
 📝 tugas           ➜ Manajemen Tugas & PR
 👤 pj              ➜ Penanggung Jawab (PJ) Matkul
-<<<<<<< HEAD
 🧑🏫 dosen           ➜ Informasi & Jadwal Dosen
-=======
-🧑‍🏫 dosen           ➜ Informasi & Jadwal Dosen
->>>>>>> origin/final_asli_coy
 🛠️ admin           ➜ Panel Perintah Manajemen Admin
 ━━━━━━━━━━━━━━━━━━━━━━━━
 Balas pesan dengan nama kategori untuk melihat rincian perintah.
 ```
 
-<<<<<<< HEAD
 **Kontrol Navigasi:**
 - Balas `back` untuk kembali ke menu utama.
 - Balas `out` untuk keluar dan mengakhiri sesi navigasi.
@@ -578,36 +371,3 @@ list admin
 ---
 
 **© 2026 Tim Pengembang Akademik & IT S1 Kecerdasan Artifisial - Universitas Negeri Surabaya**
-=======
-**Navigasi:**
-- Balas `back` untuk kembali ke daftar menu.
-- Balas `out` untuk keluar dan menutup sesi menu.
-
-### B. Mode Tanya Bebas (AI Fallback)
-Jika pesan tidak cocok dengan format perintah di atas, sistem akan memproses maksud pertanyaan menggunakan NLP cerdas dan Google Gemini AI untuk memberikan respon yang ramah dan relevan dengan topik akademik kampus.
-
----
-
-## 11. Tabel Ringkasan Perintah (Cheat Sheet)
-
-| Perintah | Fungsi | Target Pengguna |
-| :--- | :--- | :--- |
-| `set kelas <nama_kelas>` | Menghubungkan grup WhatsApp ke kelas database | Super Admin / Admin Angkatan / Dosen |
-| `unset kelas` | Melepas relasi grup dari kelas | Super Admin / Admin Angkatan / Dosen |
-| `!menu` | Menampilkan dashboard menu utama bot | Semua |
-| `!bantuan` | Menampilkan tutorial lengkap bot | Semua |
-| `!jadwal` | Jadwal kuliah lengkap satu pekan | Mahasiswa / Umum |
-| `!jadwalb` | Jadwal kuliah esok hari | Mahasiswa / Umum |
-| `!jadwalsementara` | Cek kelas pengganti / kompensasi minggu ini | Mahasiswa / Umum |
-| `!tugaslist` | Daftar tugas dan deadline aktif | Mahasiswa / Umum |
-| `tambah tugas ...` | Menambah tugas baru ke sistem | PJ / Admin / Dosen |
-| `!absensi` | Rekap kehadiran RFID sesi terkini | Mahasiswa / Dosen |
-| `list pj` | Menampilkan seluruh penanggung jawab matkul | Mahasiswa / Umum |
-| `!dosenbesok [nama]` | Cek jadwal mengajar dosen besok | Mahasiswa / Umum |
-| `!ringkas [hari]` | Ringkasan teks padat jadwal | Mahasiswa / Umum |
-| `!auditlog` | Memeriksa riwayat log perubahan data | Super Admin |
-
----
-
-**© 2026 Tim Akademik & IT S1 Kecerdasan Artifisial - Universitas Negeri Surabaya**
->>>>>>> origin/final_asli_coy
